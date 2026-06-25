@@ -1,0 +1,19 @@
+name = "fridge-chef"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# 自訂短網域延後:先用 workers.dev 原網址即可。
+
+# 注意:API key 絕對不寫在這裡。
+# 部署後由你自己執行:  wrangler secret put ANTHROPIC_API_KEY
+# 它會以 Worker secret 形式注入,程式從 env.ANTHROPIC_API_KEY 讀取。
+
+# 防濫用:/cook 每個 IP 每分鐘限 12 次,用 Durable Object 強一致計數(可靠硬限流)。
+# 免費方案 DO 必須 SQLite-backed → migration 用 new_sqlite_classes。
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]

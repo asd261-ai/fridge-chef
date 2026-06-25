@@ -1,0 +1,13 @@
+{
+  "name": "fridge-chef",
+  "version": "0.1.0",
+  "private": true,
+  "description": "今晚煮什麼 — 打冰箱有的食材,AI 回今晚能做的家常食譜 (Cloudflare Worker)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
