@@ -4,7 +4,7 @@
 //
 // 金鑰只從 env.ANTHROPIC_API_KEY(Worker secret)讀,絕不 hardcode、絕不放前端。
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const MAX_INGREDIENTS_LEN = 2000;
 
